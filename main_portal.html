@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #2c3e50;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-symbol {
+            width: 40px;
+            height: 40px;
+            background-color: #3498db;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .welcome-text {
+            font-size: 1.2rem;
+        }
+
+        main {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .attendance-table th, 
+        .attendance-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .attendance-table th {
+            background-color: #3498db;
+            color: white;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .attendance-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .attendance-table tr:hover {
+            background-color: #e6f7ff;
+        }
+
+        .good {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .warning {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .danger {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .message {
+            margin-top: 5px;
+            font-size: 0.9rem;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        .congrats {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .can-bunk {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .think-twice {
+            background-color: #ffeeba;
+            color: #856404;
+        }
+
+        .no-bunk {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .no-bunks {
+            color: #27ae60;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <div class="logo-symbol">✓</div>
+            <span>Attendance Portal</span>
+        </div>
+        <div class="welcome-text">Hi welcome to Portal</div>
+    </nav>
+
+    <main>
+        <h1>Attendance Status</h1>
+        <table class="attendance-table">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Classes Attended</th>
+                    <th>Attendance %</th>
+                    <th>Bunks Remaining</th>
+                    <th>Marks</th>
+                </tr>
+            </thead>
+            <tbody id="attendance-data">
+                <!-- Data will be inserted by JavaScript -->
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        // Sample data - in a real app, this would come from a database
+        const attendanceData = [
+            { subject: "Mathematics", attended: 45, total: 50 },
+            { subject: "Physics", attended: 40, total: 55 },
+            { subject: "Chemistry", attended: 35, total: 45 },
+            { subject: "Computer Science", attended: 40, total: 50 },
+            { subject: "English", attended: 30, total: 40 }
+        ];
+
+        const tableBody = document.getElementById('attendance-data');
+
+        attendanceData.forEach(item => {
+            const percentage = Math.round((item.attended / item.total) * 100);
+            const required = Math.ceil(item.total * 0.75);
+            const bunksRemaining = item.attended - required;
+            
+            let mark = 0;
+            let message = "";
+            let messageClass = "";
+            
+            if (percentage >= 90) {
+                mark = 5;
+                message = "Congratulations 🎊🎊";
+                messageClass = "congrats";
+            } else if (percentage >= 85 && percentage <= 89) {
+                mark = 4;
+                message = "You can Bunk";
+                messageClass = "can-bunk";
+            } else if (percentage >= 80 && percentage <= 84) {
+                mark = 3;
+                message = "Think twice before BUNKING";
+                messageClass = "think-twice";
+            } else if (percentage >= 76 && percentage <= 79) {
+                mark = 2;
+                message = "Don't BUNK if you want to attend exam";
+                messageClass = "no-bunk";
+            } else {
+                mark = 0;
+                message = "Attendance CRITICAL - NO BUNKS ALLOWED";
+                messageClass = "no-bunk";
+            }
+            
+            let bunksText = "";
+            let bunksClass = "";
+            
+            if (bunksRemaining >= 0) {
+                bunksText = bunksRemaining === 0 ? "No bunks" : bunksRemaining;
+                bunksClass = bunksRemaining === 0 ? "no-bunks" : "good";
+            } else {
+                bunksText = Math.abs(bunksRemaining) + " more needed";
+                bunksClass = "danger";
+            }
+            
+            let percentageClass = "good";
+            if (percentage < 85) percentageClass = "warning";
+            if (percentage < 75) percentageClass = "danger";
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${item.subject}</td>
+                <td>${item.attended}/${item.total}</td>
+                <td class="${percentageClass}">${percentage}%</td>
+                <td class="${bunksClass}">${bunksText}</td>
+                <td>
+                    ${mark > 0 ? mark + ' marks' : 'No marks'}
+                    <div class="message ${messageClass}">${message}</div>
+                </td>
+            `;
+            
+            tableBody.appendChild(row);
+        });
+    </script>
+</body>
+</html>

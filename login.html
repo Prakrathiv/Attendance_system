@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student & Faculty Portal</title>
+    <link rel="stylesheet" href="login_style.css">
+</head>
+<body>
+    <!-- Login Form -->
+    <div class="auth-container" id="loginContainer">
+        <div class="form-box login-form">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn">LOGIN</button>
+            </form>
+            <p class="toggle-text">Don't have an account? <a onclick="showSignup()">Sign up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="auth-container" id="signupContainer" style="display: none;">
+        <div class="user-type-toggle">
+            <button class="active" id="studentBtn" onclick="showStudentForm()">STUDENT</button>
+            <button id="facultyBtn" onclick="showFacultyForm()">FACULTY</button>
+        </div>
+        
+        <!-- Student Signup Form -->
+        <div class="form-box student-signup-form">
+            <h2>Student Sign Up</h2>
+            <form id="studentSignupForm">
+                <div class="input-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Confirm Password" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" placeholder="USN" required>
+                </div>
+                <div class="input-group">
+                    <select required>
+                        <option value="" disabled selected>Select Course</option>
+                        <option value="BCA">BCA</option>
+                        <option value="BBA">BBA</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <select required>
+                        <option value="" disabled selected>Select Year</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <select required>
+                        <option value="" disabled selected>Select Section</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">SIGN UP</button>
+            </form>
+            <div class="welcome-message" id="studentWelcome">Welcome to Student Portal!</div>
+            <p class="toggle-text">Already have an account? <a onclick="showLogin()">Login</a></p>
+        </div>
+        
+        <!-- Faculty Signup Form -->
+        <div class="form-box faculty-signup-form">
+            <h2>Faculty Sign Up</h2>
+            <form id="facultySignupForm">
+                <div class="input-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Confirm Password" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" placeholder="Course" required>
+                </div>
+                <button type="submit" class="btn">SIGN UP</button>
+            </form>
+            <div class="welcome-message" id="facultyWelcome">Welcome to Faculty Portal!</div>
+            <p class="toggle-text">Already have an account? <a onclick="showLogin()">Login</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle between login and signup containers
+        function showLogin() {
+            document.getElementById('loginContainer').style.display = 'block';
+            document.getElementById('signupContainer').style.display = 'none';
+        }
+
+        function showSignup() {
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('signupContainer').style.display = 'block';
+            showStudentForm(); // Default to student form
+        }
+
+        // Toggle between student and faculty forms
+        function showStudentForm() {
+            const container = document.getElementById('signupContainer');
+            container.classList.remove('active');
+            document.getElementById('studentBtn').classList.add('active');
+            document.getElementById('facultyBtn').classList.remove('active');
+        }
+
+        function showFacultyForm() {
+            const container = document.getElementById('signupContainer');
+            container.classList.add('active');
+            document.getElementById('studentBtn').classList.remove('active');
+            document.getElementById('facultyBtn').classList.add('active');
+        }
+
+        // Form submission handlers
+        document.getElementById('studentSignupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('studentWelcome').style.display = 'block';
+            setTimeout(() => {
+                showLogin();
+                document.getElementById('studentWelcome').style.display = 'none';
+                this.reset();
+            }, 2000);
+        });
+
+        document.getElementById('facultySignupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('facultyWelcome').style.display = 'block';
+            setTimeout(() => {
+                showLogin();
+                document.getElementById('facultyWelcome').style.display = 'none';
+                this.reset();
+            }, 2000);
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Add your login logic here
+            this.reset();
+        });
+    </script>
+</body>
+</html>
